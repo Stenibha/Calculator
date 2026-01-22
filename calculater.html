@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+.calculator{
+    background-color: rgb(110, 154, 204);
+    width:300px;
+    border-radius: 20px;
+    margin-top: 60px;
+    padding:10px;
+}
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.display{
+    height:60px;
+    font-size:24px;
+    text-align:right;
+    padding:10px;
+    background-color:gray;
+    border:5px solid black;
+    border-radius:5px;
+    margin-bottom:10px;
+    color:white;
+}
+.buttons{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:5px;
+}
+button{
+    height:50px;
+    font-size:25px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background-color:white;
+}
+button:hover{
+    background-color:darkgoldenrod;
+}
+h4,p{
+    text-align: center;
+    color: white;
+}
+p{
+    font-family: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h4>CALCULATOR</h4>
+<p>By: <b>Stenibha</b></p>
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button onclick="append('9')">9</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('7')">7</button>
+        <button onclick="clearDisplay()">CE</button>
+
+        <button onclick="append('6')">6</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('4')">4</button>
+        <button onclick="clearDisplay()">C</button>
+
+        <button onclick="append('3')">3</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('*')">*</button>
+
+        <button onclick="append('-')">-</button>
+        <button onclick="append('/')">/</button>
+        <button onclick="append('+')">+</button>
+        <button onclick="calculate()">=</button>
+
+        <button onclick="append('.')">.</button>
+        <button onclick="append()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button onclick="append('0')">0</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value){
+    if(display.innerText === "0"){
+        display.innerText = value;
+    } else {
+        display.innerText += value;
+    }
+}
+
+function clearDisplay(){
+    display.innerText = "0";
+}
+
+function calculate(){
+    try{
+        display.innerText = eval(display.innerText);
+    }
+    catch{
+        display.innerText = "Error";
+    }
+}
+
+function deleteLast(){
+    display.innerText = display.innerText.slice(0,-1);
+    if(display.innerText === ""){
+        display.innerText = "0";
+    }
+}
+</script>
+
+</body>
+</html>
